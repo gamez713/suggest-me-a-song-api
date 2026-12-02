@@ -5,6 +5,7 @@ import { errorHandler } from "./middleware/errorHandler.js";
 import { isIP } from "node:net";
 import { rateLimit, ipKeyGenerator } from "express-rate-limit";
 import helmet from "helmet";
+import cors from "cors";
 
 const app = express();
 
@@ -27,6 +28,11 @@ const limiter = rateLimit({
 
 // Middleware
 app.use(helmet());
+app.use(
+    cors({
+        origin: ["http://localhost:5173"],
+    })
+);
 app.use(limiter);
 app.use(express.json({ limit: "10kb" }));
 
